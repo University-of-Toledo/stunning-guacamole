@@ -1,0 +1,64 @@
+==3659== Memcheck, a memory error detector
+==3659== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==3659== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info
+==3659== Command: ./morse -n 2 -d 200
+==3659== Parent PID: 3652
+==3659== 
+==3659== 
+==3659== Process terminating with default action of signal 2 (SIGINT)
+==3659==    at 0x49728DC: __internal_syscall_cancel (cancellation.c:64)
+==3659==    by 0x49728FB: __syscall_cancel (cancellation.c:75)
+==3659==    by 0x496D69F: _IO_file_underflow@@GLIBC_2.17 (fileops.c:518)
+==3659==    by 0x496FA03: _IO_default_uflow (genops.c:388)
+==3659==    by 0x4960F33: _IO_getline_info (iogetline.c:60)
+==3659==    by 0x495F9C7: fgets (iofgets.c:53)
+==3659==    by 0x10981F: main (in /home/nadesico/stunning-guacamole/morsecode/morse)
+==3659== 
+==3659== HEAP SUMMARY:
+==3659==     in use at exit: 2,338 bytes in 4 blocks
+==3659==   total heap usage: 13 allocs, 9 frees, 3,838 bytes allocated
+==3659== 
+==3659== 10 bytes in 1 blocks are still reachable in loss record 1 of 4
+==3659==    at 0x488545C: malloc (vg_replace_malloc.c:446)
+==3659==    by 0x498ED23: strdup (strdup.c:42)
+==3659==    by 0x48C56F7: gpiod_chip_request_lines (in /usr/lib/aarch64-linux-gnu/libgpiod.so.3.1.1)
+==3659==    by 0x109457: request_output_line (in /home/nadesico/stunning-guacamole/morsecode/morse)
+==3659==    by 0x10974B: main (in /home/nadesico/stunning-guacamole/morsecode/morse)
+==3659== 
+==3659== 280 bytes in 1 blocks are still reachable in loss record 2 of 4
+==3659==    at 0x488C5C4: calloc (vg_replace_malloc.c:1675)
+==3659==    by 0x48C56E3: gpiod_chip_request_lines (in /usr/lib/aarch64-linux-gnu/libgpiod.so.3.1.1)
+==3659==    by 0x109457: request_output_line (in /home/nadesico/stunning-guacamole/morsecode/morse)
+==3659==    by 0x10974B: main (in /home/nadesico/stunning-guacamole/morsecode/morse)
+==3659== 
+==3659== 1,024 bytes in 1 blocks are still reachable in loss record 3 of 4
+==3659==    at 0x488545C: malloc (vg_replace_malloc.c:446)
+==3659==    by 0x495EF27: _IO_file_doallocate (filedoalloc.c:101)
+==3659==    by 0x496F947: _IO_doallocbuf (genops.c:373)
+==3659==    by 0x496F947: _IO_doallocbuf (genops.c:368)
+==3659==    by 0x496DB73: _IO_file_overflow@@GLIBC_2.17 (fileops.c:746)
+==3659==    by 0x496E603: _IO_new_file_xsputn (fileops.c:1245)
+==3659==    by 0x496E603: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1198)
+==3659==    by 0x4961D33: puts (ioputs.c:40)
+==3659==    by 0x109797: main (in /home/nadesico/stunning-guacamole/morsecode/morse)
+==3659== 
+==3659== 1,024 bytes in 1 blocks are still reachable in loss record 4 of 4
+==3659==    at 0x488545C: malloc (vg_replace_malloc.c:446)
+==3659==    by 0x495EF27: _IO_file_doallocate (filedoalloc.c:101)
+==3659==    by 0x496F947: _IO_doallocbuf (genops.c:373)
+==3659==    by 0x496F947: _IO_doallocbuf (genops.c:368)
+==3659==    by 0x496D79F: _IO_file_underflow@@GLIBC_2.17 (fileops.c:487)
+==3659==    by 0x496FA03: _IO_default_uflow (genops.c:388)
+==3659==    by 0x4960F33: _IO_getline_info (iogetline.c:60)
+==3659==    by 0x495F9C7: fgets (iofgets.c:53)
+==3659==    by 0x10981F: main (in /home/nadesico/stunning-guacamole/morsecode/morse)
+==3659== 
+==3659== LEAK SUMMARY:
+==3659==    definitely lost: 0 bytes in 0 blocks
+==3659==    indirectly lost: 0 bytes in 0 blocks
+==3659==      possibly lost: 0 bytes in 0 blocks
+==3659==    still reachable: 2,338 bytes in 4 blocks
+==3659==         suppressed: 0 bytes in 0 blocks
+==3659== 
+==3659== For lists of detected and suppressed errors, rerun with: -s
+==3659== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)
