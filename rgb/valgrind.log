@@ -1,0 +1,15 @@
+==1881== Memcheck, a memory error detector
+==1881== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==1881== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info
+==1881== Command: ./rgb -n 2 -d 200
+==1881== Parent PID: 1874
+==1881== 
+==1881== 
+==1881== HEAP SUMMARY:
+==1881==     in use at exit: 0 bytes in 0 blocks
+==1881==   total heap usage: 17 allocs, 17 frees, 2,954 bytes allocated
+==1881== 
+==1881== All heap blocks were freed -- no leaks are possible
+==1881== 
+==1881== For lists of detected and suppressed errors, rerun with: -s
+==1881== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
